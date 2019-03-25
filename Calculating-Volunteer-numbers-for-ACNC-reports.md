@@ -18,37 +18,29 @@ We want to count:
 * everyone who's uploaded an election leaflet
 * code contributors to all projects
   ```sh
-  #!/bin/sh
-  git clone https://github.com/openaustralia/morph.git
-  git clone https://github.com/openaustralia/morph-cli.git
-  git clone https://github.com/openaustralia/openaustralia-parser.git
-  git clone https://github.com/openaustralia/twfy.git
-  git clone https://github.com/openaustralia/publicwhip.git
-  git clone https://github.com/openaustralia/righttoknow.git
-  git clone https://github.com/openaustralia/planningalerts.git
-  git clone https://github.com/openaustralia/australian_local_councillors_images.git
-  git clone https://github.com/openaustralia/australian_local_councillors_popolo.git
-  rm -f contributors.txt
-  cd morph
-  git log --format="%an" --after=2016-07-01 --before=2017-07-01 | sort -u >> ../contributors.txt
-  cd ../morph-cli
-  git log --format="%an" --after=2016-07-01 --before=2017-07-01 | sort -u >> ../contributors.txt
-  cd ../openaustralia-parser
-  git log --format="%an" --after=2016-07-01 --before=2017-07-01 | sort -u >> ../contributors.txt
-  cd ../twfy
-  git log --format="%an" --after=2016-07-01 --before=2017-07-01 | sort -u >> ../contributors.txt
-  cd ../publicwhip
-  git log --format="%an" --after=2016-07-01 --before=2017-07-01 | sort -u >> ../contributors.txt
-  cd ../righttoknow
-  git log --format="%an" --after=2016-07-01 --before=2017-07-01 | sort -u >> ../contributors.txt
-  cd ../planningalerts
-  git log --format="%an" --after=2016-07-01 --before=2017-07-01 | sort -u >> ../contributors.txt
-  cd ../australian_local_councillors_images
-  git log --format="%an" --after=2016-07-01 --before=2017-07-01 | sort -u >> ../contributors.txt
-  cd ../australian_local_councillors_popolo
-  git log --format="%an" --after=2016-07-01 --before=2017-07-01 | sort -u >> ../contributors.txt
-  cd ..
-  cat contributors.txt | wc -l
+  #!/bin/bash
+  set -euo pipefail
+  IFS=$'\n\t'
+
+  CONTRIBFILE=${PWD}/contributors.txt
+  REPOS=("morph"
+         "morph-cli"
+         "openaustralia-parser"
+         "twfy"
+         "publicwhip"
+         "righttoknow"
+         "planningalerts"
+         "australian_local_councillors_images"
+         "australian_local_councillors_popolo"
+        )
+  rm -f ${CONTRIBFILE}
+  for repo in ${REPOS[@]}; do
+      git clone https://github.com/openaustralia/${repo}.git
+      pushd ${repo}
+      git log --format="%an" --after=2016-07-01 --before=2017-07-01 | sort -u >> ${CONTRIBFILE}
+      popd
+  done
+  cat ${CONTRIBFILE} | wc -l
   ```
 
 * hackfest participants

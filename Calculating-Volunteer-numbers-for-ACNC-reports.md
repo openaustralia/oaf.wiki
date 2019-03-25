@@ -19,7 +19,7 @@ We want to count:
 * code contributors to all projects
   ```sh
   #!/bin/sh
-  git clone https://git'hub.com/openaustralia/morph.git
+  git clone https://github.com/openaustralia/morph.git
   git clone https://github.com/openaustralia/morph-cli.git
   git clone https://github.com/openaustralia/openaustralia-parser.git
   git clone https://github.com/openaustralia/twfy.git

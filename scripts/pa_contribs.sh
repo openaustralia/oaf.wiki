@@ -11,11 +11,9 @@ pushd ${PA_REPO_DIR}
 
 repo_base="https://github.com/planningalerts-scrapers/"
 repo_urls=$(for page in 1 2 3; do
-                  curl -s https://api.github.com/orgs/planningalerts-scrapers/repos?access_token=b72b45bd92ab0cf39d88306f6f7376b0b9069678\&per_page=100\&page=${page} | jq '.[]|.html_url'
+                curl -s https://api.github.com/orgs/planningalerts-scrapers/repos?per_page=100\&page=${page} | jq -r '.[] | .name'
               done)
 for repo in ${repo_urls[@]}; do
-    repo=${repo//\"}
-    repo=${repo#${repo_base}}
     git clone ${repo_base}${repo}.git
     pushd ${repo}
         git log --format="%an" --after=2016-07-01 --before=2017-07-01 >> ${CONTRIBFILE}

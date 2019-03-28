@@ -16,8 +16,8 @@ We want to count:
 
   ```
 * everyone who's uploaded an election leaflet
-* [code contributors to all projects](../scripts/contributor-count.sh)
-* [PlanningAlerts contributors](../scripts/pa_contribs.sh)
+* [code contributors to all projects](./scripts/contributor-count.sh)
+* [PlanningAlerts contributors](./scripts/pa_contribs.sh)
 * hackfest participants
 * Members of Meetup group
 

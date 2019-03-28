@@ -17,7 +17,10 @@ rm -f ${CONTRIBFILE}
 for repo in ${REPOS[@]}; do
     git clone https://github.com/openaustralia/${repo}.git
     pushd ${repo}
-    git log --format="%an" --after=2016-07-01 --before=2017-07-01 | sort -u >> ${CONTRIBFILE}
+    git log --format="%an" --after=2016-07-01 --before=2017-07-01 >> ${CONTRIBFILE}
     popd
 done
 cat ${CONTRIBFILE} | wc -l
+
+
+

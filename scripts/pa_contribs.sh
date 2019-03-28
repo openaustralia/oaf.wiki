@@ -18,7 +18,7 @@ for repo in ${repo_urls[@]}; do
     repo=${repo#${repo_base}}
     git clone ${repo_base}${repo}.git
     pushd ${repo}
-        git log --format="%an" --after=2016-07-01 --before=2017-07-01 | sort -u >> ${CONTRIBFILE}
+        git log --format="%an" --after=2016-07-01 --before=2017-07-01 >> ${CONTRIBFILE}
     popd
 done
 popd

@@ -15,6 +15,12 @@ We want to count:
   => 1668
 
   ```
+
+* Breakdown by agency and state:
+````
+SELECT t.name as name, pb.name as tag, COUNT(r.*) FROM info_requests as r, public_bodies as pb, has_tag_string_tags as t WHERE (r.created_at >= '2017-07-01' AND r.created_at < '2018-07-01') and r.public_body_id = pb.id and pb.id = t.model_id and t.name
+in ('ACT','NSW','NT','QLD','SA','TAS','VIC','WA','federal') GROUP BY t.name, pb.name ORDER BY t.name, pb.name;
+````
 * everyone who's uploaded an election leaflet
 * [code contributors to all projects](./scripts/contributor-count.sh)
 * [PlanningAlerts contributors](./scripts/pa_contribs.sh)

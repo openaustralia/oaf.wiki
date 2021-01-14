@@ -4,6 +4,11 @@ set -euo pipefail
 IFS=$'\n\t'
 
 CONTRIBFILE=${PWD}/pa_contributors.txt
+
+if [ -e ${CONTRIBFILE} ]; then
+    rm ${CONTRIBFILE}
+fi
+
 PA_REPO_DIR=${PWD}/pa/
 mkdir -p ${PA_REPO_DIR}
 pushd ${PA_REPO_DIR}

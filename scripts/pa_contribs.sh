@@ -28,9 +28,13 @@ for repo in ${repo_urls[@]}; do
     fi
     pushd ${repo}
         set +e
-        git log --format="%an" --after=2016-07-01 --before=2017-07-01 >> ${CONTRIBFILE}
+        git log --format="%an" --after=2019-07-01 --before=2020-07-01 >> ${CONTRIBFILE}
         set -e
     popd
 done
 popd
-cat ${CONTRIBFILE} | wc -l
+echo -n "Total Contributions: "
+wc -l ${CONTRIBFILE}
+
+echo "Contributors:"
+sort ${CONTRIBFILE} | uniq -c

@@ -14,11 +14,18 @@ repo_urls=$(for page in 1 2 3; do
                 curl -s https://api.github.com/orgs/planningalerts-scrapers/repos?per_page=100\&page=${page} | jq -r '.[] | .name'
               done)
 for repo in ${repo_urls[@]}; do
-    git clone ${repo_base}${repo}.git
+    if [ -d ${repo}/.git ]; then
+        pushd ${repo}
+            git pull
+        popd
+    else
+        git clone ${repo_base}${repo}.git
+    fi
     pushd ${repo}
+        set +e
         git log --format="%an" --after=2016-07-01 --before=2017-07-01 >> ${CONTRIBFILE}
+        set -e
     popd
 done
 popd
 cat ${CONTRIBFILE} | wc -l
-

@@ -12,11 +12,9 @@ Hosted on AWS. TODO: IPs etc.
 
 ### Deployment
 
-Servers (production,staging etc) are created with Terraform (you probably don't need to make more server normally)
+Code is deployed to Capistrano (TODO add link/info).
 
-Code is deployed to Capistrano (TODO add link/info)
-
-Config is altered using ansible (TODO add link/info)
+Config is altered using Ansible (TODO add link/info).
 
 
 ### Useful logs on Right to Know 

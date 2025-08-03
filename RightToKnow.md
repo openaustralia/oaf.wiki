@@ -10,7 +10,7 @@ Hosted on AWS. TODO: IPs etc.
 
 ## How to do things
 * [[RightToKnow/Deploy]]
-* [[RightToKnow/Logging
+* [[RightToKnow/Logging]]
 * [[RightToKnow/Restarting]]
 * [[RightToKnow/CommonProblems]]
 * [[RightToKnow/SetUpDevelopment]]
